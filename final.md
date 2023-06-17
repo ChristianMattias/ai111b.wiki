@@ -33,3 +33,49 @@ High accuracy: usually ML models' accuracy reaches a plateau after certain train
 Handling large data: The DL models can extract and process large amounts of data with the help of GPU.
 Superior algorithm: The DL algorithms can learn patterns on their own, even the ones missed by humans.
 Applications: ML applications are limited to certain real-world applications, but DL can be applied to all the fields of life, such as learning to land the 
+
+### Example of Deep Learning code
+    import tensorflow as tf
+    from tensorflow import keras
+
+`Define the architecture of the neural network`
+
+    model = keras.Sequential([
+    keras.layers.Dense(64, activation='relu', input_shape=(input_size,)),
+    keras.layers.Dense(64, activation='relu'),
+    keras.layers.Dense(num_classes, activation='softmax')
+])
+
+`Compile the model`
+
+    model.compile(optimizer='adam',
+              loss='categorical_crossentropy',
+              metrics=['accuracy'])
+
+`Train the model`
+
+    model.fit(x_train, y_train, epochs=10, batch_size=32)
+
+`Evaluate the model`
+
+    test_loss, test_acc = model.evaluate(x_test, y_test)
+    print(Test accuracy:, test_acc)
+
+
+Explanation:
+
+1.Import the necessary libraries, including TensorFlow and Keras.
+
+2.Define the architecture of the neural network using the Sequential class from Keras. In this example, we have a network with two hidden layers, each consisting of 64 neurons with the ReLU activation function. The input shape depends on the dimensionality of your input data.
+
+3.Compile the model by specifying the optimizer, loss function, and evaluation metric. In this case, we use the Adam optimizer, categorical cross-entropy loss (for multi-class classification problems), and accuracy as the metric to monitor during training.
+
+4.Train the model using the fit method. Pass in your training data (x_train and y_train), specify the number of epochs (iterations over the training data), and the batch size (number of samples per gradient update).
+
+5.Evaluate the trained model on the test data using the evaluate method. This will compute the loss and accuracy of the model on the unseen test data.
+
+6.Finally, print the test accuracy obtained by the model.
+
+Remember to install TensorFlow and its dependencies before running this code. You can use pip install tensorflow to install TensorFlow.
+
+code and explanation is from chatgpt
